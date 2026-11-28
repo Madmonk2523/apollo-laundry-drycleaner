@@ -166,6 +166,7 @@
       <div class="modal-content" id="modalContent">
         <div class="modal-intro"><h2 id="modalTitle">Request a <em>pickup.</em></h2><p id="modalSubtitle">First, check whether your address is in our service area.</p></div>
         <ol class="form-progress" aria-label="Request progress"><li class="progress-part active" aria-current="step"><span>1</span> Address</li><li class="progress-part"><span>2</span> Request details</li></ol>
+        <dl class="request-rates" aria-label="Laundry and pickup or delivery pricing"><div><dt>Regular laundry</dt><dd>$1.50 <span>per pound</span></dd></div><div><dt>Pickup or delivery</dt><dd>$15 <span>order minimum</span></dd></div></dl>
         <form id="requestForm" novalidate>
           <input type="hidden" name="requestType" id="requestType" value="pickup" />
           <input type="text" name="website" class="honeypot" autocomplete="off" tabindex="-1" aria-hidden="true" />
@@ -181,7 +182,6 @@
             </div>
             <div class="form-group"><label class="form-label" for="unit">APARTMENT / SUITE <span class="optional">(OPTIONAL)</span></label><input type="text" id="unit" name="unit" placeholder="Apt, floor, suite, etc." maxlength="60" autocomplete="address-line2" /></div>
             <p class="address-fallback">No match? <a href="tel:+19292646070">Call (929) 264-6070</a> and we’ll check for you.</p>
-            <dl class="request-rates" aria-label="Rates"><div><dt>Regular laundry</dt><dd>$1.50 <span>per pound</span></dd></div><div><dt>Pickup or delivery</dt><dd>$15 <span>order minimum</span></dd></div></dl>
           </div>
           <div class="form-step hidden" data-step="1">
             <p id="verifiedAddress" class="address-verified"></p>

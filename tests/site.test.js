@@ -82,6 +82,16 @@ test('booking opens with two readable request choices, then an address check', (
  assert.match(html, /Delivery<\/span><small>Get an existing order back<\/small>/);
  const addressStep = html.split('data-step="0"')[1].split('data-step="1"')[0];
  assert.match(addressStep, /id="address"/);
- assert.match(addressStep, /class="request-rates"/);
+
  assert.doesNotMatch(html, /soap|detergent|how much laundry|not sure yet/i);
+});
+
+test('one rate summary stays above both steps for pickup and delivery', () => {
+ const modal = html.slice(html.indexOf('id="requestModal"'));
+ const formStart = modal.indexOf('<form id="requestForm"');
+ const rateIndex = modal.indexOf('class="request-rates"');
+ assert.ok(rateIndex > 0 && rateIndex < formStart);
+ assert.equal((modal.match(/class="request-rates"/g) || []).length, 1);
+ assert.match(modal, /data-type="pickup"[\s\S]*data-type="delivery"/);
+ assert.match(modal, /data-step="0"[\s\S]*data-step="1"/);
 });
