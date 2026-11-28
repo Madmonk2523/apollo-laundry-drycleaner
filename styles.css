@@ -390,3 +390,14 @@ main :is(.hero-call,.hero-bottom a,.booking-option-link,.booking-foot,.listing-l
 main .booking-section h2{color:#191919}
 main :is(.section h2 em,.booking-section h2 em,.last-cta h2 em){color:#494949}
 main .booking-foot span:first-child{color:inherit}
+
+/* One consistent booking action with enough space for the full label. */
+.hero-buttons{grid-template-columns:minmax(0,240px)}
+.service-card-bottom{align-items:flex-start;flex-direction:column;gap:14px}
+.service-request{min-height:44px;padding:0 0 3px;border:0;background:none;color:#222;font-size:15px;font-weight:750;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.booking-request{text-align:center;max-width:460px;margin:0 auto}
+.booking-request p{margin:0 0 20px;color:#404040;font-size:16px;line-height:1.65}
+.booking-foot span:empty{display:none}
+.mobile-quick-actions{grid-template-columns:minmax(0,1fr)}
+@media(min-width:701px){.nav-button{white-space:nowrap}}
+@media(min-width:701px) and (max-width:950px){.nav-button{font-size:13px;padding-inline:14px}}
