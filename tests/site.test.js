@@ -59,7 +59,9 @@ test('LocalBusiness facts and raster social preview are consistent', () => {
 
 test('published pricing distinguishes the laundry rate and pickup or delivery minimum', () => {
  assert.match(html, /\$1\.50 per pound/);
- assert.equal((html.match(/\$15 minimum order for pickup or delivery\./g) || []).length, 2);
+ assert.match(html, /\$15 minimum order for pickup or delivery\./);
+ assert.match(html, /\$15 <span>order minimum<\/span>/);
+ assert.match(html, /\$1\.50 <span>per pound<\/span>/);
  assert.match(html, /Pickup and delivery have a \$15 order minimum/);
  assert.doesNotMatch(html, /free local pickup|\$15 (?:service )?fee/i);
 });
@@ -72,4 +74,14 @@ test('restored animation and responsive rules remain intact', () => {
  assert.match(css, /@media\(max-width:700px\)/);
  assert.match(css, /google-reviews\{grid-template-columns:1fr/);
  assert.doesNotMatch(css, /Editorial refresh/);
+});
+
+test('booking opens with two readable request choices, then an address check', () => {
+ assert.match(html, /aria-label="Request progress"[\s\S]+Address[\s\S]+Request details<\/li>/);
+ assert.match(html, /Pickup<\/span><small>Send laundry or dry cleaning<\/small>/);
+ assert.match(html, /Delivery<\/span><small>Get an existing order back<\/small>/);
+ const addressStep = html.split('data-step="0"')[1].split('data-step="1"')[0];
+ assert.match(addressStep, /id="address"/);
+ assert.match(addressStep, /class="request-rates"/);
+ assert.doesNotMatch(html, /soap|detergent|how much laundry|not sure yet/i);
 });
