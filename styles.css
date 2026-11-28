@@ -401,3 +401,9 @@ main .booking-foot span:first-child{color:inherit}
 .mobile-quick-actions{grid-template-columns:minmax(0,1fr)}
 @media(min-width:701px){.nav-button{white-space:nowrap}}
 @media(min-width:701px) and (max-width:950px){.nav-button{font-size:13px;padding-inline:14px}}
+
+/* Header wordmark only: keep its typeface and add a little presence. */
+.site-header .brand-wordmark strong{
+  font-size:clamp(19px,calc(11px + 1.2vw),25px);
+  -webkit-text-stroke:.3px currentColor;
+}
