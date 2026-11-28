@@ -364,6 +364,15 @@
     if (!next.disabled && event.relatedTarget && event.relatedTarget !== next && !options.contains(event.relatedTarget)) cancelAddressWork();
   });
 
+  const viewport = window.visualViewport;
+  function fitRequestViewport() {
+    if (!viewport || !backdrop.classList.contains('open')) return;
+    backdrop.style.setProperty('--request-viewport-height', Math.round(viewport.height) + 'px');
+    backdrop.style.setProperty('--request-viewport-top', Math.max(0, Math.round(viewport.offsetTop)) + 'px');
+  }
+  viewport?.addEventListener('resize', fitRequestViewport, { passive: true });
+  viewport?.addEventListener('scroll', fitRequestViewport, { passive: true });
+
   function openRequest(type, service) {
     if (sending) return;
     lastFocused = document.activeElement;
@@ -378,6 +387,7 @@
     closeMenu();
     document.body.classList.add('modal-open');
     backdrop.classList.add('open');
+    fitRequestViewport();
     backdrop.setAttribute('aria-hidden','false');
     $('#modalClose').focus({preventScroll:true});
   }
@@ -385,6 +395,8 @@
     if (sending) return;
     resetAddress();
     backdrop.classList.remove('open');
+    backdrop.style.removeProperty('--request-viewport-height');
+    backdrop.style.removeProperty('--request-viewport-top');
     backdrop.setAttribute('aria-hidden','true');
     document.body.classList.remove('modal-open');
     if (lastFocused && document.contains(lastFocused)) lastFocused.focus({preventScroll:true});

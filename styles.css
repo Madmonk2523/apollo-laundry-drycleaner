@@ -280,3 +280,55 @@ button[hidden]{display:none}
 .request-rates dd span{font-size:12px;font-weight:600}
 .modal .form-disclaimer{font-size:12px;color:#444;line-height:1.45}
 @media(max-width:370px){.modal .request-choice .type-tab{padding:8px}.request-rates{padding:9px}}
+
+/* Keep the booking header and controls inside the panel at every width. */
+.modal-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+.modal-brand{min-width:0}
+.modal-close{box-sizing:border-box;width:auto;min-width:70px;height:auto;min-height:44px;padding:8px 14px;border:1px solid #c8c8c8;border-radius:9px;background:#f8f8f8;color:#262626;line-height:1.15;white-space:nowrap;justify-self:end}
+.modal-close:hover{border-color:#9b9b9b;background:#eee;color:#151515}
+.modal .modal-intro h2{line-height:1.12;text-wrap:balance;color:#191919}
+.modal .modal-intro h2 em{color:#494949}
+.modal .modal-intro>p,.modal .review-grid dt,.modal .modal-success>p:not(.success-reference){color:#4f4f4f}
+.modal .review-grid{grid-template-columns:minmax(70px,105px) minmax(0,1fr)}
+.modal .form-group,.modal .select-wrap,.modal .two-fields>*{min-width:0}
+.modal input[type="date"]{display:block;max-width:100%;width:100%;min-inline-size:0;text-align:left}
+.modal .form-controls>:is(.form-next,.form-submit){min-width:0;max-width:100%;gap:8px}
+.modal .form-controls>:is(.form-next,.form-submit) span:empty{display:none}
+.modal .form-controls>:is(.form-next,.form-submit):hover{transform:none}
+@media(max-width:700px){
+  .modal-backdrop{inset:var(--request-viewport-top,0px) 0 auto;height:var(--request-viewport-height,100vh);height:var(--request-viewport-height,100dvh);padding:0;align-items:stretch}
+  .modal{display:block;max-height:100%;width:100%;min-width:0;border-radius:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:84px}
+  .modal-head{z-index:3;padding:calc(9px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 9px max(14px,env(safe-area-inset-left))}
+  .modal-content{overflow:visible;padding:20px max(14px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  .modal .form-controls{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:stretch;gap:10px;margin-top:15px;padding:0}
+  .modal .form-controls>:is(.form-next,.form-submit){width:100%;min-height:48px;margin:0;padding:7px 12px}
+  .modal .form-next{grid-column:1/-1}
+  .modal .form-back{margin:0;padding:7px 8px;border:1px solid #c7c7c7;border-radius:10px;overflow-wrap:anywhere}
+  .modal .form-disclaimer{text-align:center;margin:10px 0 0}
+  .modal .request-rates{gap:6px 10px;padding:8px 10px;margin-bottom:14px}
+  .modal .address-verified{overflow-wrap:anywhere}
+  .modal .address-options li{overflow-wrap:anywhere}
+  .modal .form-progress{margin-block:12px}
+  .modal .form-group .field-help,.modal .address-status,.modal .address-fallback{line-height:1.4}
+  .mobile-quick-actions{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  body{padding-bottom:calc(75px + env(safe-area-inset-bottom))}
+  .nav-links.open{max-height:calc(100dvh - 70px);overflow:auto;overscroll-behavior:contain}
+  .hero-rotating-wrap{max-width:100%;white-space:normal}
+  .footer-bottom{flex-wrap:wrap}
+}
+@media(max-width:420px){
+  .modal .two-fields{grid-template-columns:1fr;gap:0}
+  .modal .review-grid{grid-template-columns:78px minmax(0,1fr);column-gap:9px}
+}
+@media(max-width:340px){
+  .modal .form-progress .progress-part{gap:5px;font-size:11px}
+  .modal .request-choice .type-tab{min-height:64px}
+  .modal .request-rates dd span{font-size:11px}
+  .hero-buttons{gap:8px}
+  .hero-buttons .button{padding-inline:8px}
+}
+.modal-close{min-height:46px}
+.footer-bottom,.footer-links a,.footer-link{color:#595959}
+@media (max-width:700px),(prefers-reduced-motion:reduce){
+  .modal-backdrop,.modal{transition:none}
+}
